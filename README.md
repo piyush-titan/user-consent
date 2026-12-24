@@ -14,7 +14,7 @@ Clickable prototypes of the DPDPA consent pop-up (desktop) and bottom sheet (mob
 
 - Desktop (768 px and wider) shows a centred pop-up; narrower screens show a bottom sheet. To check the mobile view, use Chrome DevTools device mode (e.g. iPhone SE, 375 × 667).
 - The pop-up opens on page load. To reopen it, use **Open privacy preferences**.
-- After **Save preferences**, the saved consent payload (JSON) appears on the page.
+- After **Apply**, the saved consent payload (JSON) appears on the page.
 - To run the unit tests for the consent rules, open `zoya-consent/tests.html`. It should show `9/9 passed`.
 
 ## Zoya: expected behaviour
@@ -43,7 +43,7 @@ Clickable prototypes of the DPDPA consent pop-up (desktop) and bottom sheet (mob
 ## Status / known gaps
 
 - **Brand styling:** Zoya fonts and colours are placeholders, marked `PLACEHOLDER: Zoya token` in `zoya-consent/styles.css`.
-- **Wording:** the Zoya intro line and the “Save preferences” label still need copy sign-off. The purpose wording is taken word for word from Figma.
+- **Wording:** all consent copy (title, subtitle, Select all, purposes, channels, Not now / Apply) is word for word from Figma. The only new copy is the Zoya intro paragraph under the subtitle, which still needs copy sign-off.
 - **Scope:** this is a prototype; nothing is sent to a backend. The mobile sheet’s handle is visual only; there’s no swipe to close.
 
 ## Files
