@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Zoya — Privacy Preferences (prototype)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <span class="wordmark">ZOYA</span>
+  </header>
+
+  <main class="demo">
+    <p class="demo-eyebrow">Prototype</p>
+    <h1 class="demo-title">DPDPA consent &mdash; Zoya variant</h1>
+    <p class="demo-copy">The preferences dialog opens on load. Resize below 768&nbsp;px to see the bottom sheet.</p>
+    <button type="button" class="btn btn-secondary" id="open-consent">Open privacy preferences</button>
+    <section class="demo-result" aria-labelledby="result-title">
+      <h2 id="result-title" class="demo-result-title">Last saved payload</h2>
+      <pre id="result" class="demo-result-body">Nothing saved yet.</pre>
+    </section>
+  </main>
+
+  <div class="consent" id="consent" hidden>
+    <div class="consent-scrim" data-dismiss></div>
+    <section class="consent-panel" role="dialog" aria-modal="true" aria-labelledby="consent-title" aria-describedby="consent-summary" tabindex="-1">
+      <span class="consent-handle" aria-hidden="true"></span>
+
+      <div class="consent-body">
+        <header class="consent-header">
+          <p class="consent-eyebrow">ZOYA</p>
+          <h2 class="consent-title" id="consent-title">Your Privacy Preferences</h2>
+          <button type="button" class="consent-close" aria-label="Close" data-dismiss>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg>
+          </button>
+        </header>
+
+        <p class="consent-summary" id="consent-summary">
+          Choose how we stay in touch about new collections, private previews and the occasions that matter to you. This covers five purposes: marketing and promotions, Encircle rewards, personalised recommendations, birthday and anniversary wishes, and feedback surveys.
+        </p>
+
+        <label class="select-all">
+          <input type="checkbox" class="check" id="select-all">
+          <span class="select-all-text">
+            <span class="select-all-label">Select all</span>
+            <span class="select-all-hint">All five purposes, on Email, WhatsApp, Call and Text Message. You can change this anytime.</span>
+          </span>
+        </label>
+
+        <button type="button" class="disclosure" id="disclosure" aria-expanded="false" aria-controls="purposes">
+          <span class="disclosure-label">Customise preferences</span>
+          <span class="disclosure-meta"><span id="count" aria-live="polite">0 of 5 selected</span>
+            <svg class="disclosure-chevron" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </button>
+
+        <div class="purposes" id="purposes" inert>
+          <div class="purposes-inner">
+            <ul class="purpose-list" id="purpose-list"></ul>
+          </div>
+        </div>
+      </div>
+
+      <footer class="consent-footer">
+        <button type="button" class="btn btn-quiet" data-dismiss>Not now</button>
+        <button type="button" class="btn btn-primary" id="save">Save preferences</button>
+      </footer>
+    </section>
+  </div>
+
+  <script src="consent-state.js"></script>
+  <script src="consent-ui.js"></script>
+</body>
+</html>

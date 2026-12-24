@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>consent-state tests</title>
+<pre id="out">running…</pre>
+<script src="consent-state.js"></script>
+<script src="consent-state.test.js"></script>
+<script>
+  const out = document.getElementById('out');
+  const results = window.consentTestResults || [];
+  const failed = results.filter((r) => !r.ok);
+  out.textContent = results.length
+    ? results.map((r) => `${r.ok ? 'PASS' : 'FAIL'} ${r.name}${r.ok ? '' : ' — ' + r.error}`).join('\n')
+      + `\n\n${results.length - failed.length}/${results.length} passed`
+    : 'LOAD ERROR: tests did not run';
+  document.title = failed.length || !results.length ? 'FAIL' : 'PASS';
+</script>
+</html>
